@@ -2,3 +2,6 @@
 env/
 venv/
 .env
+
+# Translation Model
+model
