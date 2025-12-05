@@ -1,10 +1,10 @@
 from rest_framework import serializers
-from rest_framework.serializers import ModelSerializer
+from rest_framework.serializers import Serializer
 
 from .languages import LANGUAGES
 
 
-class TranslationSerializer(ModelSerializer):
+class TranslationSerializer(Serializer):
     text = serializers.CharField(
         max_length=500,
         style={"base_template": "textarea.html", "rows": 3},
@@ -15,4 +15,11 @@ class TranslationSerializer(ModelSerializer):
 
     class Meta:
         fields = ["text", "source", "target"]
-        model = None
+
+
+class StatusSerializer(Serializer):
+    status = serializers.CharField(help_text="pending, processing, completed or error")
+    result = serializers.JSONField(
+        required=False, help_text="the translation result (if completed)"
+    )
+    message = serializers.CharField(required=False)
