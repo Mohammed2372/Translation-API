@@ -1,3 +1,10 @@
+# Model
 ctranslate2
 transformers
 sentencepiece
+# Django
+django
+djangorestframework 
+celery
+redis
+django-cors-headers
