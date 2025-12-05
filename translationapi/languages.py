@@ -1,7 +1,7 @@
 LANGUAGES = [
     # Top Global Languages
     ("eng_Latn", "English"),
-    ("ara_Arab", "Arabic"),
+    ("arb_Arab", "Arabic"),
     ("zho_Hans", "Chinese (Simplified)"),
     ("fra_Latn", "French"),
     ("deu_Latn", "German"),
