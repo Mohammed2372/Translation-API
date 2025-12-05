@@ -11,13 +11,8 @@ from .serializers import TranslationSerializer, StatusSerializer
 # Create your views here.
 @extend_schema(
     request=TranslationSerializer,
-    responses={
-        200: {
-            "type": "object",
-            "properties": {"task_id": {"type": "string"}, "status": {"type": "string"}},
-        }
-    },
-    description="Submit a text for translation. Return Task ID",
+    responses={200: StatusSerializer},
+    description="Submit a text for translation.",
 )
 class TranslateView(APIView):
     serializer_class = TranslationSerializer
@@ -40,14 +35,20 @@ class TranslateView(APIView):
             text, source, target
         )  # .delay() is what makes it asynchronous!
 
-        # return id
-        return Response(
-            {
-                "task_id": task.id,
-                "status": "processing",
-                "message": "Translation started in background",
-            }
-        )
+        try:
+            result = task.get(timeout=10)
+            return Response(
+                {"task id": task.id, "status": "completed", "result": result}
+            )
+        except TimeoutError:
+            return Response(
+                {
+                    "status": "processing",
+                    "task_id": task.id,
+                    "message": "Translation is taking longer than usual. Use the /status/task_id endpoint.",
+                },
+                status=200,
+            )
 
 
 class StatusView(APIView):
