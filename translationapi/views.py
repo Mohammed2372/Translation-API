@@ -4,11 +4,19 @@ from celery.result import AsyncResult
 
 
 from .tasks import perform_translation
+from .serializers import TranslationSerializer
 
 
 # Create your views here.
 class TranslateView(APIView):
+    serializer_class = TranslationSerializer
+
     def post(self, request) -> Response:
+        serializer = self.serializer_class(data=request.data)
+
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=400)
+
         text = request.data.get("text")
         source = request.data.get("source")
         target = request.data.get("target")
