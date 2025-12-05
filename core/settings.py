@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "translationapi",
     "rest_framework",
     "corsheaders",
+    "drf-spectacular",
 ]
 
 MIDDLEWARE = [
@@ -125,6 +126,11 @@ STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 
+REST_FRAMEWORK = {
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+
 # Celery settings
 CELERY_BROKER_URL = "redis://localhost:6379/0"  # Connects to your Redis server
 CELERY_RESULT_BACKEND = "redis://localhost:6379/0"  # Stores results in Redis
@@ -132,3 +138,13 @@ CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
 CELERY_TIMEZONE = "UTC"
+
+
+# Spectre Configuration
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Universal AI Translator API",
+    "DESCRIPTION": "Async high-performance translation API using NLLB-200 and Celery.",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    # Optional: List of language choices could go here, but we handled it in serializers
+}
