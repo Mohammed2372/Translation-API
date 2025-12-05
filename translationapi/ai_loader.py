@@ -1,5 +1,6 @@
 import ctranslate2
 import transformers
+import os
 
 
 class TranslatorEngine:
@@ -13,9 +14,18 @@ class TranslatorEngine:
             cls._instance = cls()
         return cls._instance
 
-    def __int__(self):
-        # load tokenizer
-        self.tokenizer = transformers.AutoTokenizer.from_pretrained(self._model_path)
+    def __init__(self):
+        if not os.path.exists(self._model_path):
+            raise FileNotFoundError(f'Model not found at "{self._model_path}"')
+
+        try:
+            # load tokenizer
+            self.tokenizer = transformers.AutoTokenizer.from_pretrained(
+                self._model_path
+            )
+        except Exception as e:
+            print(f"❌ CRITICAL: Failed to load tokenizer: {e}")
+
         # load CTranslate2 Engine
         self.translator = ctranslate2.Translator(self._model_path, device="cpu")
 
